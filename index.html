@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FF Auto Sensi</title>
+
+<style>
+body{
+background:#0f172a;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+.box{
+background:#1e293b;
+padding:20px;
+margin:20px;
+border-radius:10px;
+}
+
+select,button{
+padding:10px;
+margin:10px;
+border-radius:8px;
+border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🔥 Auto Brazil Sensitivity</h1>
+
+<div class="box">
+<p id="phone"></p>
+</div>
+
+<select id="ram">
+<option value="2">2GB</option>
+<option value="3">3GB</option>
+<option value="4">4GB</option>
+<option value="6">6GB</option>
+<option value="8">8GB</option>
+<option value="12">12GB</option>
+</select>
+
+<button onclick="gen()">Generate Sensitivity</button>
+
+<div id="result" class="box"></div>
+
+<script>
+
+let ua=navigator.userAgent.toLowerCase();
+let brand="Unknown Device";
+
+if(ua.includes("oppo")) brand="OPPO Phone";
+if(ua.includes("vivo")) brand="Vivo Phone";
+if(ua.includes("samsung")) brand="Samsung Phone";
+if(ua.includes("redmi")) brand="Redmi Phone";
+if(ua.includes("mi ")) brand="Xiaomi Phone";
+if(ua.includes("realme")) brand="Realme Phone";
+if(ua.includes("infinix")) brand="Infinix Phone";
+if(ua.includes("iphone")) brand="iPhone";
+
+document.getElementById("phone").innerText="Detected Device: "+brand;
+
+function gen(){
+
+let ram=parseInt(document.getElementById("ram").value);
+
+let general=200-(ram*3);
+let red=190-(ram*3);
+let two=180-(ram*2);
+let four=170-(ram*2);
+let awm=140-(ram*2);
+let free=180-(ram*2);
+
+document.getElementById("result").innerHTML=
+`General: ${general}<br>
+Red Dot: ${red}<br>
+2X Scope: ${two}<br>
+4X Scope: ${four}<br>
+AWM Scope: ${awm}<br>
+Free Look: ${free}`;
+
+}
+
+gen();
+
+</script>
+
+</body>
+</html>
